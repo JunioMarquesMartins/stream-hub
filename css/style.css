@@ -1,0 +1,158 @@
+:root {
+    --bg-color: #141414;
+    --text-color: #e5e5e5;
+    --primary-red: #e50914;
+    --card-bg: #2f2f2f;
+    --focus-border: #f5c518;
+    --shadow-strong: 0 10px 40px rgba(0, 0, 0, 0.8);
+    --font-main: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header with gradient fade */
+.app-header {
+    height: 100px;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.app-header h1 {
+    color: var(--primary-red);
+    font-size: 3rem;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+#clock {
+    font-size: 1.5rem;
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+/* Core Layout */
+#main-content {
+    margin-top: 120px;
+    height: calc(100vh - 120px);
+    overflow: visible;
+    /* Needed for scaled items to not clip */
+    padding: 20px 60px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 40px;
+    /* More breathing room */
+    padding-bottom: 100px;
+    padding-top: 20px;
+    /* Space for scale hover */
+}
+
+/* Premium Movie Card */
+.movie-card {
+    background-color: var(--card-bg);
+    border-radius: 6px;
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.2, 0.0, 0.0, 1.0), box-shadow 0.3s;
+    aspect-ratio: 2/3;
+    cursor: pointer;
+    transform-origin: center center;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+/* Overlay Info - Hidden by default, reveals on focus */
+.movie-card .meta {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 15px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+    transform: translateY(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.movie-card .meta h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-card .meta .rating {
+    font-size: 0.9rem;
+    color: #46d369;
+    /* Netflix Match Green */
+    font-weight: bold;
+}
+
+/* FOCUSED STATE (Spatial Nav) */
+.movie-card.focused {
+    transform: scale(1.15);
+    /* Significant pop */
+    z-index: 50;
+    box-shadow: var(--shadow-strong), 0 0 0 3px rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+}
+
+.movie-card.focused .meta {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Loading State */
+.loading {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    font-size: 2rem;
+    color: #666;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.5;
+    }
+}

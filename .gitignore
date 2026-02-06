@@ -1,0 +1,9 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Configuration (Secrets)
+js/config.js
+
+# Node modules (if added later)
+node_modules/
